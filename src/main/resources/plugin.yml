@@ -1,7 +1,7 @@
 name: MiraReports
 version: 0.1.2
 main: gg.mira.reports.MiraReportsPlugin
-api-version: '1.21'
+api-version: '1.18'
 author: FiveSOCE
 description: Persistent player reports and staff triage queue for the Mira ecosystem.
 depend: [MiraCore]
