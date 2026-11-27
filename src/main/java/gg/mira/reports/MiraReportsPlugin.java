@@ -48,7 +48,7 @@ public final class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
             }
         }
 
-        getLogger().info("MiraReports v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("MiraReports v" + getDescription().getVersion() + " enabled with "
                 + service.openReports().size() + " unresolved report(s).");
     }
 
