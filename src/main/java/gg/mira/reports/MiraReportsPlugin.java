@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.time.Instant;
 import java.util.*;
 
-public final class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
+public class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
     private MiraCore core;
     private ReportService service;
     private final Map<UUID, Long> lastReportAt = new HashMap<>();
@@ -48,7 +48,7 @@ public final class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
             }
         }
 
-        getLogger().info("MiraReports v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("ValkyriaReports v" + getPluginMeta().getVersion() + " enabled with "
                 + service.openReports().size() + " unresolved report(s).");
     }
 

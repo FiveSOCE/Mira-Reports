@@ -1,9 +1,10 @@
-name: MiraReports
+name: ValkyriaReports
+provides: [MiraReports]
 version: 0.1.2
-main: gg.mira.reports.MiraReportsPlugin
+main: gg.valkyria.reports.ValkyriaReportsPlugin
 api-version: '1.21'
 author: FiveSOCE
-description: Persistent player reports and staff triage queue for the Mira ecosystem.
+description: Persistent player reports and staff triage queue for the Valkyria ecosystem.
 depend: [MiraCore]
 softdepend: [MiraStaff, MiraPunishments]
 commands:
@@ -26,3 +27,13 @@ commands:
 permissions:
   mirareports.report: {default: true}
   mirareports.staff: {default: op}
+
+  valkyriareports.report:
+    default: false
+    children:
+      mirareports.report: true
+
+  valkyriareports.staff:
+    default: false
+    children:
+      mirareports.staff: true

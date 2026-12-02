@@ -1,4 +1,4 @@
-# MiraReports
+# ValkyriaReports
 
 Persistent player reports and staff triage queue for the Mira ecosystem.
 
@@ -6,14 +6,14 @@ Persistent player reports and staff triage queue for the Mira ecosystem.
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraReports_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Reports/releases/download/dev-1.18.2/MiraReports_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Reports/releases) |
+| **Paper 1.18.2** | 17 | `MiraReports_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Reports/releases/download/dev-1.18.2/MiraReports_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaReports_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Reports/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Reports/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Reports) · [All releases](https://github.com/FiveSOCE/Mira-Reports/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Reports/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Reports) · [All releases](https://github.com/FiveSOCE/Valkyria-Reports/releases)
 
 ## Dependencies and installation
 
@@ -23,13 +23,13 @@ Persistent player reports and staff triage queue for the Mira ecosystem.
 - MiraStaff optional integration
 - MiraPunishments optional enforcement integration
 
-## How MiraReports Works
+## How ValkyriaReports Works
 
 A player report creates a persistent report record with a unique ID and `OPEN` state. Staff are notified immediately and can browse the unresolved queue. A staff member can claim a report, moving it to `CLAIMED` while retaining it in the unresolved queue, then close it with a resolution when handling is finished. Closed reports remain persistent rather than disappearing.
 
 v0.1.1 adds configurable report cooldowns and duplicate-open-report prevention so one reporter cannot spam the same target while an unresolved case already exists. Report create, claim and close actions are recorded through MiraCore audit history and typed `ReportCreatedEvent` / `ReportStatusChangeEvent` lifecycle events are emitted for MiraStaff, MiraPunishments or future automation.
 
-MiraReports does not issue punishments itself. MiraPunishments remains the enforcement authority.
+ValkyriaReports does not issue punishments itself. MiraPunishments remains the enforcement authority.
 
 ## Commands
 
@@ -69,3 +69,7 @@ Typed lifecycle events:
 ## Persistence
 
 Reports are stored in `plugins/MiraReports/reports.yml`. Assignment, closure and timestamps survive restart.
+
+## Migration compatibility
+
+Legacy Reports API and event classes, commands, permission nodes, report IDs, assignments and resolutions are retained. New permission aliases grant corresponding legacy nodes only when authorized. Existing files are copied without overwriting destination files. Conflicting initial report databases block migration. Back up both directories before upgrading; do not install both JARs. Verify report permissions and workflow on staging.
