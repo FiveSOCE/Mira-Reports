@@ -65,6 +65,7 @@ public class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
                              @NotNull String label, @NotNull String[] args) {
+        if (!command.testPermission(sender)) return true;
         return switch (command.getName().toLowerCase(Locale.ROOT)) {
             case "report" -> report(sender, args);
             case "reports" -> reports(sender, args);
@@ -124,7 +125,7 @@ public class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
 
         msg(reporter, "&aReport submitted. &7ID: &f" + entry.id());
         for (Player online : Bukkit.getOnlinePlayers()) {
-            if (online.hasPermission("mirareports.staff")) {
+            if (online.hasPermission("valkyriareports.view")) {
                 msg(online, "&8[&cReport&8] &f" + reporter.getName() + " &7reported &f"
                         + displayName(target) + " &7for &f" + reason + " &8[" + entry.id() + "]");
             }
@@ -246,6 +247,7 @@ public class MiraReportsPlugin extends JavaPlugin implements TabExecutor {
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                       @NotNull String alias, @NotNull String[] args) {
+        if (!command.testPermissionSilent(sender)) return List.of();
         String name = command.getName().toLowerCase(Locale.ROOT);
         if (name.equals("report") && args.length == 1) {
             return complete(args[0], Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
