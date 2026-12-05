@@ -15,18 +15,27 @@ commands:
   reports:
     description: View and inspect the report queue
     usage: /reports [page|info <id>|mine]
-    permission: mirareports.staff
+    permission: valkyriareports.view
   reportclaim:
     description: Claim an open report for handling
     usage: /reportclaim <id>
-    permission: mirareports.staff
+    permission: valkyriareports.claim
   reportclose:
     description: Close a report
     usage: /reportclose <id> [resolution]
-    permission: mirareports.staff
+    permission: valkyriareports.close
 permissions:
   mirareports.report: {default: true}
   mirareports.staff: {default: op}
+  valkyriareports.view: {default: op}
+  valkyriareports.claim: {default: op}
+  valkyriareports.close: {default: op}
+  valkyriareports.admin:
+    default: op
+    children:
+      valkyriareports.view: true
+      valkyriareports.claim: true
+      valkyriareports.close: true
 
   valkyriareports.report:
     default: false
