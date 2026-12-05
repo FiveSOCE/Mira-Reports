@@ -9,7 +9,7 @@ Persistent player reports and staff triage queue for the Mira ecosystem.
 | **Paper 1.18.2** | 17 | `MiraReports_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Reports/releases/download/dev-1.18.2/MiraReports_1.18.2.jar) |
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaReports_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Reports/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaReports_1.21.11-26.3.jar) |
 
-**Build status:** Modern build passed ([CI run 46871382714](https://github.com/FiveSOCE/Valkyria-Reports/actions/runs/46871382714)), source `61eb93cb485d8e58d262b9424081f58b56e4d653`. Published JAR SHA-256: `cac5141af025d8c11010336c5802b15ed35ae25d8722a3b3b2c27dc73886bd8b`. In-game testing remains outstanding.
+**Build status:** Updated modern release published by [CI run 47574513903](https://github.com/FiveSOCE/Valkyria-Reports/actions/runs/47574513903), source `7f77cda`. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
